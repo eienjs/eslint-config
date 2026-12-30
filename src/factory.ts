@@ -313,7 +313,7 @@ export function eienjs(
     composer = composer
       .disableRulesFix([
         'unused-imports/no-unused-imports',
-        'test/no-only-tests',
+        'test/no-focused-tests',
         'prefer-const',
       ], {
         // eslint-disable-next-line @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-member-access
