@@ -292,7 +292,7 @@ export interface OptionsTypeScriptParserOptions {
 
   /**
    * Glob patterns for files that should not be type aware.
-   * @default ['**\/*.md\/**', '**\/*.astro/*.ts']
+   * @default ['**\/*.md\/**', '**\/*.mdx\/**', '**\/*.astro/*.ts']
    */
   ignoresTypeAware?: string[];
 }
@@ -511,6 +511,16 @@ export interface OptionsConfig extends OptionsComponentExts {
    * @default true
    */
   markdown?: boolean | OptionsMarkdown;
+
+  /**
+   * Enable MDX support.
+   *
+   * Requires installing:
+   * - `eslint-plugin-mdx`
+   *
+   * @default false
+   */
+  mdx?: boolean | OptionsOverrides;
 
   /**
    * Enable stylistic rules.

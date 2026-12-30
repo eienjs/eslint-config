@@ -17,6 +17,7 @@ import {
   jsdoc,
   jsonc,
   markdown,
+  mdx,
   node,
   nuxt,
   perfectionist,
@@ -71,6 +72,7 @@ export function eienjs(
     ignores: userIgnores = [],
     imports: enableImports = true,
     jsdoc: enableJsdoc = true,
+    mdx: enableMdx = false,
     node: enableNode = true,
     nuxt: enableNuxt = false,
     perfectionist: enablePerfectionist = true,
@@ -261,6 +263,13 @@ export function eienjs(
     ));
   }
 
+  if (enableMdx) {
+    configs.push(mdx({
+      componentExts,
+      overrides: getOverrides(options, 'mdx'),
+    }));
+  }
+
   configs.push(
     disables(),
   );
@@ -335,6 +344,6 @@ export function getOverrides(
   const sub = resolveSubOptions(options, key);
 
   return {
-    ...('overrides' in sub) && sub.overrides,
+    ...(('overrides' in sub) && sub.overrides),
   };
 }
