@@ -82,7 +82,6 @@ export function unicorn(options: OptionsUnicorn = {}): TypedFlatConfigItem[] {
         'unicorn/prefer-await': 'off',
         // Disable dom-node-because-usage with nodejs not its completed
         'unicorn/prefer-dom-node-append': 'off',
-        'unicorn/prefer-dom-node-dataset': 'off',
         'unicorn/prefer-dom-node-remove': 'off',
         'unicorn/prefer-dom-node-text-content': 'off',
         // Preferences

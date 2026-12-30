@@ -25,9 +25,9 @@ export function imports(options: OptionsOverrides & OptionsStylistic = {}): Type
         'import/no-mutable-exports': 'error',
         'import/no-named-default': 'error',
 
-        ...stylistic && {
+        ...(stylistic && {
           'import/newline-after-import': ['error', { count: 1 }],
-        },
+        }),
 
         ...overrides,
       },

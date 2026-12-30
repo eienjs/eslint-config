@@ -99,7 +99,7 @@ export async function nuxt(
         nuxt: pluginNuxt,
       },
     },
-    ...fileSingleRoot.length > 0
+    ...(fileSingleRoot.length > 0
       ? [
           {
             files: fileSingleRoot,
@@ -109,7 +109,7 @@ export async function nuxt(
             },
           } as TypedFlatConfigItem,
         ]
-      : [],
+      : []),
     {
       name: 'eienjs/nuxt/rules',
       rules: {
@@ -134,7 +134,7 @@ export async function nuxt(
         '@typescript-eslint/explicit-module-boundary-types': 'off',
       },
     },
-    ...filePages.length > 0
+    ...(filePages.length > 0
       ? [
           {
             files: filePages,
@@ -144,8 +144,8 @@ export async function nuxt(
             },
           } as TypedFlatConfigItem,
         ]
-      : [],
-    ...sortConfigKeys
+      : []),
+    ...(sortConfigKeys
       ? [
           {
             files: [
@@ -158,8 +158,8 @@ export async function nuxt(
             },
           } as TypedFlatConfigItem,
         ]
-      : [],
-    ...stylistic
+      : []),
+    ...(stylistic
       ? [
           {
             files: [GLOB_VUE],
@@ -205,6 +205,6 @@ export async function nuxt(
             },
           } as TypedFlatConfigItem,
         ]
-      : [],
+      : []),
   ];
 };

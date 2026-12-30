@@ -56,15 +56,14 @@ export async function astro(
         'astro/no-set-html-directive': 'off',
         'astro/no-unused-define-vars-in-style': 'error',
         'astro/semi': 'off',
-        'astro/valid-compile': 'error',
         'unicorn/no-top-level-side-effects': 'off',
 
-        ...!stylistic && {
+        ...(!stylistic && {
           '@stylistic/indent': 'off',
           '@stylistic/jsx-closing-tag-location': 'off',
           '@stylistic/jsx-one-expression-per-line': 'off',
           '@stylistic/no-multiple-empty-lines': 'off',
-        },
+        }),
 
         ...overrides,
       },

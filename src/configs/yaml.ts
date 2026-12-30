@@ -49,7 +49,7 @@ export async function yaml(
 
         'yaml/vue-custom-block/no-parsing-error': 'error',
 
-        ...stylistic && {
+        ...(stylistic && {
           'yaml/block-mapping-question-indicator-newline': 'error',
           'yaml/block-sequence-hyphen-indicator-newline': 'error',
           'yaml/flow-mapping-curly-newline': 'error',
@@ -61,7 +61,7 @@ export async function yaml(
           'yaml/no-tab-indent': 'error',
           'yaml/quotes': ['error', { avoidEscape: true, prefer: quotes === 'backtick' ? 'single' : quotes }],
           'yaml/spaced-comment': 'error',
-        },
+        }),
 
         ...overrides,
       },

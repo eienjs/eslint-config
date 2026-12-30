@@ -33,7 +33,7 @@ export async function updateEslintFiles(result: PromptResult): Promise<void> {
       if (glob.type === 'ignore') {
         eslintIgnores.push(...glob.patterns);
       } else if (glob.type === 'unignore') {
-        eslintIgnores.push(...glob.patterns.map((pattern: string) => `!${pattern}`));
+        eslintIgnores.push(...glob.patterns.map((pattern) => `!${pattern}`));
       }
     }
   }
@@ -54,7 +54,7 @@ export async function updateEslintFiles(result: PromptResult): Promise<void> {
 
   const mainConfig = configLines.map((i) => `  ${i}`).join('\n');
 
-  const eslintConfigContent: string = getEslintConfigContent(mainConfig);
+  const eslintConfigContent = getEslintConfigContent(mainConfig);
 
   await fsp.writeFile(pathFlatConfig, eslintConfigContent);
   p.log.success(c.green`Created ${configFileName}`);

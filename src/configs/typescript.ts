@@ -44,7 +44,7 @@ export async function typescript(
     `${GLOB_MARKDOWN}/**`,
     GLOB_ASTRO_TS,
   ];
-  const tsconfigPath = options.tsconfigPath ?? undefined;
+  const { tsconfigPath } = options;
   const isTypeAware = Boolean(tsconfigPath);
   const isErasableSyntaxOnly = Boolean(erasableSyntaxOnly);
 
@@ -154,19 +154,19 @@ export async function typescript(
   function makeParser(isTypeAware: boolean, files: string[], ignores?: string[]): TypedFlatConfigItem {
     return {
       files,
-      ...ignores && { ignores },
+      ...(ignores && { ignores }),
       languageOptions: {
         parser: parserTs,
         parserOptions: {
           extraFileExtensions: componentExts.map((ext) => `.${ext}`),
           sourceType: 'module',
-          ...isTypeAware && {
+          ...(isTypeAware && {
             projectService: {
               allowDefaultProject: ['./*.js'],
               defaultProject: tsconfigPath,
             },
             tsconfigRootDir: process.cwd(),
-          },
+          }),
           ...parserOptions,
         },
       },
@@ -200,7 +200,7 @@ export async function typescript(
     rules: {
       ...pluginTs.configs['eslint-recommended'].overrides?.[0].rules,
       ...pluginTs.configs.strict.rules,
-      ...stylistic && pluginTs.configs.stylistic.rules,
+      ...(stylistic && pluginTs.configs.stylistic.rules),
 
       '@typescript-eslint/ban-ts-comment': ['error', { 'ts-expect-error': 'allow-with-description' }],
       '@typescript-eslint/consistent-type-assertions': 'error',
@@ -257,7 +257,7 @@ export async function typescript(
       name: 'eienjs/typescript/rules-type-aware',
       rules: {
         ...pluginTs.configs['strict-type-checked'].rules,
-        ...stylistic && pluginTs.configs['stylistic-type-checked'].rules,
+        ...(stylistic && pluginTs.configs['stylistic-type-checked'].rules),
         ...typeAwareRules,
         ...overridesTypeAware,
       },

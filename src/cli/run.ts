@@ -59,6 +59,7 @@ export async function run(options: CliRunOptions = {}): Promise<void> {
       },
       frameworks: async ({ results }) => {
         const isArgTemplateValid
+          // eslint-disable-next-line @typescript-eslint/no-unsafe-never
           = typeof argTemplate === 'string' && frameworks.includes((argTemplate));
 
         if (isArgTemplateValid || !results.uncommittedConfirmed) {

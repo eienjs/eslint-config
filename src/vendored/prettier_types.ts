@@ -125,31 +125,31 @@ export interface VendoredPrettierOptionsRequired {
   xmlWhitespaceSensitivity: 'ignore' | 'strict' | 'preserve';
 }
 
-export type BuiltInParserName
-  = | 'acorn'
-    | 'angular'
-    | 'babel-flow'
-    | 'babel-ts'
-    | 'babel'
-    | 'css'
-    | 'espree'
-    | 'flow'
-    | 'glimmer'
-    | 'graphql'
-    | 'html'
-    | 'json-stringify'
-    | 'json'
-    | 'json5'
-    | 'less'
-    | 'lwc'
-    | 'markdown'
-    | 'mdx'
-    | 'meriyah'
-    | 'scss'
-    | 'typescript'
-    | 'vue'
-    | 'xml'
-    | 'yaml';
+export type BuiltInParserName =
+  | 'acorn'
+  | 'angular'
+  | 'babel-flow'
+  | 'babel-ts'
+  | 'babel'
+  | 'css'
+  | 'espree'
+  | 'flow'
+  | 'glimmer'
+  | 'graphql'
+  | 'html'
+  | 'json-stringify'
+  | 'json'
+  | 'json5'
+  | 'less'
+  | 'lwc'
+  | 'markdown'
+  | 'mdx'
+  | 'meriyah'
+  | 'scss'
+  | 'typescript'
+  | 'vue'
+  | 'xml'
+  | 'yaml';
 
 export type ExternalParserName = 'astro';
 
@@ -160,7 +160,7 @@ export type ExternalParserName = 'astro';
 //
 // It comes from this issue: microsoft/TypeScript#29729:
 //   https://github.com/microsoft/TypeScript/issues/29729#issuecomment-700527227
-export type LiteralUnion<T extends U, U = string>
-  = | T
+export type LiteralUnion<T extends U, U = string> =
+  | T
     // eslint-disable-next-line @typescript-eslint/no-redundant-type-constituents
-    | (Pick<U, never> & { _?: never | undefined });
+  | (Pick<U, never> & { _?: never | undefined });

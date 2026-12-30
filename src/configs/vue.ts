@@ -180,7 +180,7 @@ export async function vue(
         'vue/space-unary-ops': ['error', { nonwords: false, words: true }],
         'vue/static-class-names-order': 'off',
 
-        ...stylistic && {
+        ...(stylistic && {
           'vue/array-bracket-spacing': ['error', 'never'],
           'vue/arrow-spacing': ['error', { after: true, before: true }],
           'vue/block-spacing': ['error', 'always'],
@@ -216,7 +216,7 @@ export async function vue(
           'vue/quote-props': ['error', 'consistent-as-needed'],
           'vue/space-in-parens': ['error', 'never'],
           'vue/template-curly-spacing': 'error',
-        },
+        }),
 
         '@stylistic/max-len': 'off',
         '@typescript-eslint/explicit-function-return-type': 'off',
