@@ -5,12 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [v2.3.2](https://github.com/eienjs/eslint-config/compare/v2.3.1...v2.3.2)
+## [v2.4.0](https://github.com/eienjs/eslint-config/compare/v2.3.2...v2.4.0)
+
+### Commits
+
+- chore: :arrow_up: update dependencies [`552b7fa`](https://github.com/eienjs/eslint-config/commit/552b7faee8e577003f9df4a3bea365a7917f31cc)
+- feat: :sparkles: add MDX support and refactor formatters configuration [`3012866`](https://github.com/eienjs/eslint-config/commit/30128669aedf7408fb197b96561c2bafa5c1e8f7)
+- chore: :arrow_up: update pnpm version and add skipChecks to release config [`82f7be9`](https://github.com/eienjs/eslint-config/commit/82f7be97d40ad33c137b6f82cd27cc4f59eed7df)
+- refactor: :recycle:  improve code formatting across configurations [`b7cf5a2`](https://github.com/eienjs/eslint-config/commit/b7cf5a2b1af2e187940b45ec26753273a54b8554)
+- refactor: :recycle: replace eslint-plugin-no-only-tests with built-in vitest no-focused-tests rule [`fee018a`](https://github.com/eienjs/eslint-config/commit/fee018a5b07198a47c75f2fb95b55ce6b8c32964)
+
+## [v2.3.2](https://github.com/eienjs/eslint-config/compare/v2.3.1...v2.3.2) - 2026-11-09
 
 ### Commits
 
 - chore: :arrow_up: update pnpm version and dependencies [`d486538`](https://github.com/eienjs/eslint-config/commit/d48653893ee7064ad732510cf52d741494b749df)
 - docs: :memo: add documentation and release workflow for eslint-config [`863965a`](https://github.com/eienjs/eslint-config/commit/863965a73833267283cd6f8d198918dc6025b165)
+- chore(release): :tada: v2.3.2 [`945e694`](https://github.com/eienjs/eslint-config/commit/945e6940dce615e32e817c48ec09b62e3aa5ccbd)
 - chore: :arrow_up: update node engine requirements and dependency versions [`08bdaa6`](https://github.com/eienjs/eslint-config/commit/08bdaa676549d0fdd42869ea454148aece9750bf)
 
 ## [v2.3.1](https://github.com/eienjs/eslint-config/compare/v2.3.0...v2.3.1) - 2026-10-12
