@@ -1,5 +1,5 @@
 import fs from 'node:fs/promises';
-import { parsePnpmWorkspaceYaml } from 'pnpm-workspace-yaml';
+import { getCatalogEntries, parsePnpmWorkspaceYaml } from 'pnpm-workspace-yaml';
 import { dependenciesMap } from '../src/cli/constants';
 
 const names = new Set([
@@ -17,7 +17,7 @@ const catalogs = Object.values({
 });
 
 const versions = Array.from(names, (name) => {
-  const version = catalogs.map((c) => c[name]).find(Boolean);
+  const version = catalogs.map((c) => (getCatalogEntries(c))?.[name]).find(Boolean);
 
   if (!version) {
     throw new Error(`Package ${name} not found`);
